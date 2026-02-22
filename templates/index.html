@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PIN Generator — Sistema de Seguridad</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;600;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <div class="wrapper">
+
+        <header>
+            <div>
+                <div class="header-badge">● SISTEMA ACTIVO</div>
+                <h1>PIN<br><span>Generator</span></h1>
+            </div>
+
+            <div class="header-info">
+                Combinatoria aplicada<br>
+                Dígitos sin repetición<br>
+                {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+            </div>
+        </header>
+
+        <!-- ANÁLISIS TEÓRICO -->
+        <p class="section-label">// Análisis teórico — Ejercicios 1, 2 y 3</p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">01 — Total de PINs distintos</div>
+                <div class="stat-num">{{ teorico.total }}</div>
+                <div class="stat-formula">P(10,4) = 10 × 9 × 8 × 7</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">02 — Empiezan con dígito par</div>
+                <div class="stat-num">{{ teorico.pines_par }}</div>
+                <div class="stat-formula">5 × P(9,3) = 5 × 504</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">03 — Contienen el dígito 7</div>
+                <div class="stat-num">{{ teorico.con_7 }}</div>
+                <div class="stat-formula">5040 − P(9,4) = 5040 − 3024</div>
+            </div>
+        </div>
+
+        <!-- GENERADOR -->
+        <p class="section-label">// Generador interactivo — Ejercicio 4</p>
+        <div class="form-panel">
+
+            <label class="label-block">Selecciona los dígitos disponibles</label>
+            <div class="digit-toggles" id="digitToggles"></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Filtro</label>
+                    <select id="filtro">
+                        <option value="">Sin filtro</option>
+                        <option value="empieza">Empieza con...</option>
+                        <option value="contiene">Contiene el dígito...</option>
+                        <option value="termina">Termina con...</option>
+                    </select>
+                </div>
+
+                <div class="form-group hidden" id="valorFiltroGroup">
+                    <label>Dígito para el filtro</label>
+                    <input type="text" id="valorFiltro" maxlength="1" placeholder="Ej: 7" />
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn-primary" id="btnGenerar" onclick="generar()">Generar PINs</button>
+                <button class="btn-ghost" onclick="limpiar()">Limpiar</button>
+                <span id="selCount" class="sel-count"></span>
+            </div>
+
+            <div class="error-msg" id="errorMsg"></div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div> CALCULANDO PERMUTACIONES...
+            </div>
+        </div>
+
+        <!-- RESULTADOS -->
+        <div class="results-panel" id="resultsPanel">
+            <div class="results-header">
+                <div>
+                    <p class="section-label">// Resultados</p>
+                    <div class="results-count" id="resultsCount">0 <span>PINs encontrados</span></div>
+                </div>
+                <button class="btn-ghost" onclick="copiarTodos()">📋 Copiar todos</button>
+            </div>
+            <div class="pin-grid" id="pinGrid"></div>
+        </div>
+
+        <footer>
+            <span>PIN Generator — Combinatoria sin repetición</span>
+            <span>Flask + Python · Perms(n,4)</span>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
