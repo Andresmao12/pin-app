@@ -21,8 +21,11 @@ def calcular_teorico():
 
 
 def generar_pines(digitos_str, filtro=None, valor_filtro=None):
+
+    # Limpiamos y ordenamos
     digitos = sorted(set(digitos_str))
 
+    # Validamos cantidad de valores
     if len(digitos) < 4:
         return {"error": f"Se necesitan al menos 4 dígitos distintos. Ingresaste {len(digitos)}."}
 
@@ -52,6 +55,12 @@ def index():
 @app.route("/api/generar", methods=["POST"])
 def api_generar():
     data = request.get_json()
+#    {
+#      "digitos": "123456",
+#      "filtro": "empieza",
+#      "valor_filtro": "1"
+#   }
+
     digitos_str = data.get("digitos", "")
     filtro = data.get("filtro", None)
     valor_filtro = data.get("valor_filtro", None)
